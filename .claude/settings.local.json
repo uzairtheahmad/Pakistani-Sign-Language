@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(& \"C:\\\\Program Files\\\\nodejs\\\\node.exe\" --version)",
+      "PowerShell(& \"C:\\\\Program Files\\\\nodejs\\\\npm.cmd\" --version)",
+      "PowerShell(npm install 2>&1)",
+      "PowerShell($env:Path = \"C:\\\\Program Files\\\\nodejs;$env:Path\"; npm install)",
+      "PowerShell($env:Path = \"C:\\\\Program Files\\\\nodejs;$env:Path\"; npm run dev)",
+      "Read(//c/Users/Uzm/AppData/Local/Temp/claude/c--Users-Uzm-Desktop-SignLang/a3ff2c77-ce32-481e-9f2b-a3a3ad66dca0/tasks/**)",
+      "Bash(python -c ' *)",
+      "Bash(grep -aoE \"[A-Za-z][A-Za-z_]{3,30}\" \"c:/Users/Uzm/Desktop/SignLang/public/models/psl_model.onnx\")",
+      "Bash(npx tsc *)",
+      "Bash(npx eslint *)",
+      "WebFetch(domain:uzairkbrr.netlify.app)",
+      "Bash(curl -sL https://uzairkbrr.netlify.app/ -o /tmp/portfolio.html)",
+      "Read(//tmp/**)",
+      "Bash(curl -sL https://uzairkbrr.netlify.app/ -o \"c:/Users/Uzm/Desktop/SignLang/.claude/portfolio.html\")",
+      "Bash(curl -sL https://uzairkbrr.netlify.app/styles.css -o \"c:/Users/Uzm/Desktop/SignLang/.claude/portfolio.css\")"
+    ]
+  }
+}

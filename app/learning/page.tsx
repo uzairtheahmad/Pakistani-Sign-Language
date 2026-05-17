@@ -5,14 +5,22 @@ import { useRouter } from "next/navigation";
 import AuthGuard from "@/components/common/AuthGuard";
 import ProtectedCard from "@/components/common/ProtectedCard";
 import { auth, db } from "@/lib/firebase";
-import { doc, getDoc, collection, getDocs, addDoc, deleteDoc } from "firebase/firestore";
-import { lessons } from "@/data/lessons";
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+} from "firebase/firestore";
 import { availableSigns } from "@/data/availableSigns";
 
 export default function LearningPage() {
   const router = useRouter();
 
-  const [lessonsCompleted, setLessonsCompleted] = useState<Record<string, boolean>>({});
+  const [lessonsCompleted, setLessonsCompleted] = useState<
+    Record<string, boolean>
+  >({});
   const [showAddLesson, setShowAddLesson] = useState(false);
   const [selectedSigns, setSelectedSigns] = useState<string[]>([]);
   const [customLessons, setCustomLessons] = useState<any[]>([]);
@@ -22,7 +30,13 @@ export default function LearningPage() {
       if (!auth.currentUser) return;
 
       try {
-        const lessonsRef = doc(db, "users", auth.currentUser.uid, "progress", "lessons");
+        const lessonsRef = doc(
+          db,
+          "users",
+          auth.currentUser.uid,
+          "progress",
+          "lessons"
+        );
         const lessonsSnap = await getDoc(lessonsRef);
 
         if (lessonsSnap.exists()) {
@@ -99,10 +113,7 @@ export default function LearningPage() {
 
       setCustomLessons((prev) => [
         ...prev,
-        {
-          id: docRef.id,
-          ...newLesson,
-        },
+        { id: docRef.id, ...newLesson },
       ]);
 
       setSelectedSigns([]);
@@ -115,60 +126,70 @@ export default function LearningPage() {
   }
 
   async function handleDeleteLesson(lessonId: string) {
-  if (!auth.currentUser) return;
+    if (!auth.currentUser) return;
 
-  const confirmDelete = confirm("Delete this custom lesson?");
-  if (!confirmDelete) return;
+    const confirmDelete = confirm("Delete this custom lesson?");
+    if (!confirmDelete) return;
 
-  try {
-    await deleteDoc(
-      doc(db, "users", auth.currentUser.uid, "customLessons", lessonId)
-    );
+    try {
+      await deleteDoc(
+        doc(db, "users", auth.currentUser.uid, "customLessons", lessonId)
+      );
 
-    setCustomLessons((prev) =>
-      prev.filter((lesson) => lesson.id !== lessonId)
-    );
+      setCustomLessons((prev) =>
+        prev.filter((lesson) => lesson.id !== lessonId)
+      );
 
-    alert("Lesson deleted.");
-  } catch (error: any) {
-    alert(error.message);
+      alert("Lesson deleted.");
+    } catch (error: any) {
+      alert(error.message);
+    }
   }
-}
 
   return (
     <AuthGuard>
-     <div className="min-h-screen px-6 py-10">
-        <div className="mx-auto w-full max-w-6xl">
-          <div className="flex items-center justify-between gap-4">
+      <div className="min-h-screen bg-canvas">
+        <header className="sticky top-0 z-30 border-b border-border bg-canvas/85 backdrop-blur">
+          <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-3">
             <button
               onClick={() => router.push("/home")}
-              className="rounded-xl bg-white px-5 py-2 font-bold text-[var(--theme-main)]"
+              className="text-xs font-medium text-fg-body hover:text-accent"
             >
               ← Back
             </button>
-
-            <h2 className="text-2xl font-bold text-white">Learning</h2>
-
+            <span className="text-sm font-semibold tracking-tight text-fg">
+              Learning
+            </span>
             <button
               onClick={() => setShowAddLesson(true)}
-              className="rounded-xl bg-white px-5 py-2 font-bold text-[var(--theme-main)]"
+              className="rounded-[var(--radius-sm)] border border-border bg-surface px-3 py-1.5 text-xs font-medium text-fg transition hover:border-accent hover:text-accent"
             >
               + Add Lesson
             </button>
           </div>
+        </header>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2,].map((lesson) => {
+        <main className="mx-auto w-full max-w-5xl px-6 py-10">
+          <section className="pb-8">
+            <h1 className="text-3xl font-bold tracking-tight text-fg">
+              Lessons
+            </h1>
+            <p className="mt-3 text-[15px] leading-7 text-fg-body">
+              Complete lessons in order. Each lesson unlocks the next.
+            </p>
+          </section>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2].map((lesson) => {
               const previousLessonCompleted =
                 lesson === 1 ? true : lessonsCompleted[`lesson${lesson - 1}`];
-
               const isCompleted = !!lessonsCompleted[`lesson${lesson}`];
 
               return (
                 <ProtectedCard
                   key={lesson}
                   title={`Lesson ${lesson}`}
-                  subtitle="PSL Lesson"
+                  subtitle="PSL lesson"
                   locked={!previousLessonCompleted}
                   completed={isCompleted}
                   onClick={() => router.push(`/learning/${lesson}`)}
@@ -177,43 +198,43 @@ export default function LearningPage() {
             })}
 
             {customLessons.map((lesson, index) => (
-  <div key={lesson.id} className="relative">
-    <ProtectedCard
-      title={lesson.title || `Lesson ${index + 3}`}
-      subtitle="PSL lesson"
-      locked={false}
-      completed={false}
-      onClick={() => router.push(`/learning/custom/${lesson.id}`)}
-    />
+              <div key={lesson.id} className="relative">
+                <ProtectedCard
+                  title={lesson.title || `Lesson ${index + 3}`}
+                  subtitle="PSL lesson"
+                  locked={false}
+                  completed={false}
+                  onClick={() => router.push(`/learning/custom/${lesson.id}`)}
+                />
 
-    <button
-      onClick={(e) => {
-        e.stopPropagation();
-        handleDeleteLesson(lesson.id);
-      }}
-      className="absolute right-3 top-3 rounded-lg bg-red-600 px-3 py-1 text-sm font-bold text-white shadow"
-    >
-      Delete
-    </button>
-  </div>
-))}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDeleteLesson(lesson.id);
+                  }}
+                  className="absolute right-3 top-3 rounded-[var(--radius-sm)] border border-border bg-surface px-2 py-0.5 text-[11px] font-medium text-fg-body transition hover:border-[#b91c1c] hover:text-[#b91c1c]"
+                >
+                  Delete
+                </button>
+              </div>
+            ))}
           </div>
-        </div>
+        </main>
 
         {showAddLesson && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-            <div className="w-full max-w-3xl rounded-2xl bg-white p-6 shadow-xl">
-              <h3 className="text-xl font-bold text-[var(--theme-main)]">
-                Select 5 Signs
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+            <div className="w-full max-w-3xl rounded-[var(--radius-lg)] border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
+              <h3 className="text-base font-semibold tracking-tight text-fg">
+                Select 5 signs
               </h3>
 
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="mt-1 text-xs text-fg-muted">
                 Selected: {selectedSigns.length}/5
               </p>
 
               <div className="mt-4 max-h-[60vh] overflow-y-auto">
                 {unusedSigns.length > 0 ? (
-                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {unusedSigns.map((sign) => {
                       const selected = selectedSigns.includes(sign.id);
 
@@ -229,21 +250,21 @@ export default function LearningPage() {
                               setSelectedSigns((prev) => [...prev, sign.id]);
                             }
                           }}
-                          className={`cursor-pointer rounded-xl border p-3 text-center transition ${
+                          className={`cursor-pointer rounded-[var(--radius)] border p-3 text-center transition ${
                             selected
-                              ? "border-[var(--theme-main)] bg-orange-100"
-                              : "border-gray-300 hover:border-[var(--theme-main)]"
+                              ? "border-accent bg-accent-soft"
+                              : "border-border hover:border-accent"
                           }`}
                         >
                           <img
                             src={sign.imagePath}
                             alt={sign.modelLabel}
-                            className="mx-auto h-20 w-20 rounded-lg object-cover"
+                            className="mx-auto h-16 w-16 rounded-[var(--radius-sm)] object-cover"
                           />
-                          <div className="mt-2 text-2xl font-bold text-gray-900">
+                          <div className="mt-2 text-base font-semibold tracking-tight text-fg">
                             {sign.name}
                           </div>
-                          <div className="text-sm text-gray-500">
+                          <div className="text-xs text-fg-muted">
                             {sign.modelLabel}
                           </div>
                         </div>
@@ -251,19 +272,19 @@ export default function LearningPage() {
                     })}
                   </div>
                 ) : (
-                  <div className="rounded-xl bg-orange-50 p-4 text-center font-semibold text-[var(--theme-main)]">
+                  <div className="rounded-[var(--radius)] border border-border bg-accent-soft p-4 text-center text-sm font-medium text-accent">
                     No unused signs available.
                   </div>
                 )}
               </div>
 
-              <div className="mt-6 flex justify-between gap-4">
+              <div className="mt-6 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowAddLesson(false);
                     setSelectedSigns([]);
                   }}
-                  className="rounded-xl bg-gray-200 px-4 py-2 font-bold text-gray-700"
+                  className="rounded-[var(--radius)] border border-border bg-surface px-4 py-2 text-sm font-medium text-fg transition hover:border-accent hover:text-accent"
                 >
                   Cancel
                 </button>
@@ -271,9 +292,9 @@ export default function LearningPage() {
                 <button
                   onClick={handleCreateLesson}
                   disabled={selectedSigns.length !== 5}
-                  className="rounded-xl bg-[var(--theme-main)] px-4 py-2 font-bold text-white disabled:opacity-50"
+                  className="rounded-[var(--radius)] bg-accent px-4 py-2 text-sm font-semibold text-fg-on-accent transition hover:opacity-90 disabled:opacity-50"
                 >
-                  Create Lesson
+                  Create lesson
                 </button>
               </div>
             </div>

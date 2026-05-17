@@ -407,35 +407,41 @@ export default function GamePage() {
   const router = useRouter();
 
   return (
-    <main className="relative h-screen w-full overflow-hidden bg-gradient-to-b from-var(--theme-main)-400 to-var(--theme-main)-100">
+    <main className="relative h-screen w-full overflow-hidden bg-canvas">
       <button
-  onClick={() => router.push("/home")}
-  className="absolute top-6 left-6 z-[100] rounded-xl bg-white px-5 py-2 font-bold text-[var(--theme-main)] shadow-lg"
->
-  ← Back
-</button>
+        onClick={() => router.push("/home")}
+        className="absolute top-4 left-4 z-[100] rounded-[var(--radius-sm)] border border-border bg-surface px-3 py-1.5 text-xs font-medium text-fg shadow-[var(--shadow-md)] transition hover:border-accent hover:text-accent"
+      >
+        ← Back
+      </button>
       <Canvas camera={{ position: [0, 4, 8], fov: 55 }}>
         <GameScene />
       </Canvas>
 
-      <div className="absolute bottom-6 left-1/2 z-50 flex -translate-x-1/2 gap-4">
+      <div className="absolute bottom-6 left-1/2 z-50 flex -translate-x-1/2 gap-3">
         <button
-          onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft" }))}
-          className="rounded-xl bg-white px-5 py-3 font-bold text-orange-700 shadow"
+          onClick={() =>
+            window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft" }))
+          }
+          className="rounded-[var(--radius)] border border-border bg-surface px-4 py-2.5 text-sm font-medium text-fg shadow-[var(--shadow-md)] transition hover:border-accent hover:text-accent"
         >
           ← Left
         </button>
 
         <button
-          onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp" }))}
-          className="rounded-xl bg-orange-600 px-5 py-3 font-bold text-white shadow"
+          onClick={() =>
+            window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp" }))
+          }
+          className="rounded-[var(--radius)] bg-accent px-4 py-2.5 text-sm font-semibold text-fg-on-accent shadow-[var(--shadow-md)] transition hover:opacity-90"
         >
           ↑ Jump
         </button>
 
         <button
-          onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }))}
-          className="rounded-xl bg-white px-5 py-3 font-bold text-orange-700 shadow"
+          onClick={() =>
+            window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }))
+          }
+          className="rounded-[var(--radius)] border border-border bg-surface px-4 py-2.5 text-sm font-medium text-fg shadow-[var(--shadow-md)] transition hover:border-accent hover:text-accent"
         >
           Right →
         </button>

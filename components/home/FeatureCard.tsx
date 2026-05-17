@@ -17,18 +17,22 @@ export default function FeatureCard({
   return (
     <Link
       href={href}
-      className="rounded-2xl p-6 text-white shadow-xl transition hover:scale-[1.02]"
-      style={{
-        background:
-          "linear-gradient(to bottom right, var(--theme-from), var(--theme-via))",
-      }}
+      className="group block rounded-[var(--radius-lg)] border border-border bg-surface p-5 transition hover:-translate-y-px hover:border-accent hover:shadow-[var(--shadow-card)]"
     >
-      <div className="mb-4 text-4xl">
-        <Icon />
-      </div>
+      <div className="flex items-start gap-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius)] bg-accent-soft text-accent">
+          <Icon className="text-lg" />
+        </div>
 
-      <h3 className="text-2xl font-bold">{title}</h3>
-      <p className="mt-2 text-white/90">{subtitle}</p>
+        <div className="min-w-0">
+          <h3 className="text-base font-semibold tracking-tight text-fg">
+            {title}
+          </h3>
+          <p className="mt-1 text-sm leading-relaxed text-fg-body">
+            {subtitle}
+          </p>
+        </div>
+      </div>
     </Link>
   );
 }

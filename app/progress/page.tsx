@@ -9,16 +9,32 @@ import { doc, getDoc } from "firebase/firestore";
 export default function ProgressPage() {
   const router = useRouter();
 
-  const [lessonsCompleted, setLessonsCompleted] = useState<Record<string, boolean>>({});
-  const [testsCompleted, setTestsCompleted] = useState<Record<string, { score: number; total: number }>>({});
+  const [lessonsCompleted, setLessonsCompleted] = useState<
+    Record<string, boolean>
+  >({});
+  const [testsCompleted, setTestsCompleted] = useState<
+    Record<string, { score: number; total: number }>
+  >({});
 
   useEffect(() => {
     async function loadProgress() {
       if (!auth.currentUser) return;
 
       try {
-        const lessonsRef = doc(db, "users", auth.currentUser.uid, "progress", "lessons");
-        const testsRef = doc(db, "users", auth.currentUser.uid, "progress", "tests");
+        const lessonsRef = doc(
+          db,
+          "users",
+          auth.currentUser.uid,
+          "progress",
+          "lessons"
+        );
+        const testsRef = doc(
+          db,
+          "users",
+          auth.currentUser.uid,
+          "progress",
+          "tests"
+        );
 
         const lessonsSnap = await getDoc(lessonsRef);
         const testsSnap = await getDoc(testsRef);
@@ -40,87 +56,100 @@ export default function ProgressPage() {
     loadProgress();
   }, []);
 
-  const completedLessonCount = Object.values(lessonsCompleted).filter(Boolean).length;
+  const completedLessonCount = Object.values(lessonsCompleted).filter(Boolean)
+    .length;
   const completedTestCount = Object.keys(testsCompleted).length;
   const totalCompleted = completedLessonCount + completedTestCount;
-  const progressPercent = (totalCompleted / 10) * 100;
+  const progressPercent = Math.min((totalCompleted / 10) * 100, 100);
 
   return (
     <AuthGuard>
-      <div className="min-h-screen w-full bg-gradient-to-br from-[var(--theme-main)] via-[var(--theme-main)] to-white px-6 py-10">
-        <div className="mx-auto w-full max-w-6xl">
-          <div className="flex items-center justify-between">
+      <div className="min-h-screen bg-canvas">
+        <header className="sticky top-0 z-30 border-b border-border bg-canvas/85 backdrop-blur">
+          <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-3">
             <button
               onClick={() => router.push("/home")}
-              className="rounded-xl bg-white px-5 py-2 font-bold text-[var(--theme-main)]"
+              className="text-xs font-medium text-fg-body hover:text-accent"
             >
               ← Back
             </button>
-
-            <h2 className="text-2xl font-bold text-white">Your Progress</h2>
-
-            <div />
+            <span className="text-sm font-semibold tracking-tight text-fg">
+              Progress
+            </span>
+            <div className="w-12" />
           </div>
+        </header>
 
-          <div className="mt-12 rounded-3xl bg-white/20 p-8 shadow-xl backdrop-blur-md">
-            <div className="text-center">
-              <h3 className="text-3xl font-bold text-white">
-                {completedLessonCount} of 5 Lessons · {completedTestCount} of 5 Tests
-              </h3>
+        <main className="mx-auto w-full max-w-4xl px-6 py-10">
+          <section className="pb-8">
+            <h1 className="text-3xl font-bold tracking-tight text-fg">
+              Your progress
+            </h1>
+            <p className="mt-3 text-[15px] leading-7 text-fg-body">
+              {completedLessonCount} of 5 lessons completed ·{" "}
+              {completedTestCount} of 5 tests completed.
+            </p>
 
-              <div className="mx-auto mt-6 h-4 w-full max-w-2xl rounded-full bg-white/40">
-                <div
-                  className="h-4 rounded-full bg-white transition-all duration-500"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
+            <div className="mt-5 h-2 w-full overflow-hidden rounded-[var(--radius-pill)] bg-surface-muted">
+              <div
+                className="h-full rounded-[var(--radius-pill)] bg-accent transition-all duration-500"
+                style={{ width: `${progressPercent}%` }}
+              />
             </div>
+          </section>
 
-            <div className="mt-12">
-              <h4 className="text-2xl font-bold text-white">Lessons Completed</h4>
+          <section className="border-t border-border pt-6">
+            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-fg-muted">
+              Lessons
+            </h2>
 
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                {[1, 2, 3, 4, 5].map((lesson) => {
-                  const isCompleted = lessonsCompleted[`lesson${lesson}`];
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {[1, 2, 3, 4, 5].map((lesson) => {
+                const isCompleted = lessonsCompleted[`lesson${lesson}`];
 
-                  return (
-                    <div
-                      key={lesson}
-                      className="rounded-2xl bg-white/80 p-4 text-center shadow-md"
-                    >
-                      <p className="font-bold text-[var(--theme-main)]">Lesson {lesson}</p>
-                      <p className="mt-2 text-gray-600">
-                        {isCompleted ? "Completed" : "Locked"}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
+                return (
+                  <div
+                    key={lesson}
+                    className="rounded-[var(--radius-lg)] border border-border bg-surface p-4 text-center"
+                  >
+                    <p className="text-sm font-semibold tracking-tight text-fg">
+                      Lesson {lesson}
+                    </p>
+                    <p className="mt-1 text-xs text-fg-muted">
+                      {isCompleted ? "Completed" : "Locked"}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
+          </section>
 
-            <div className="mt-12">
-              <h4 className="text-2xl font-bold text-white">Tests Completed</h4>
+          <section className="mt-10 border-t border-border pt-6">
+            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-fg-muted">
+              Tests
+            </h2>
 
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                {[1, 2, 3, 4, 5].map((test) => {
-                  const result = testsCompleted[`test${test}`];
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {[1, 2, 3, 4, 5].map((test) => {
+                const result = testsCompleted[`test${test}`];
 
-                  return (
-                    <div
-                      key={test}
-                      className="rounded-2xl bg-white/80 p-4 text-center shadow-md"
-                    >
-                      <p className="font-bold text-[var(--theme-main)]">Test {test}</p>
-                      <p className="mt-2 text-gray-600">
-                        {result ? `${result.score}/${result.total}` : "Not Attempted"}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
+                return (
+                  <div
+                    key={test}
+                    className="rounded-[var(--radius-lg)] border border-border bg-surface p-4 text-center"
+                  >
+                    <p className="text-sm font-semibold tracking-tight text-fg">
+                      Test {test}
+                    </p>
+                    <p className="mt-1 text-xs text-fg-muted">
+                      {result ? `${result.score}/${result.total}` : "Not attempted"}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
-          </div>
-        </div>
+          </section>
+        </main>
       </div>
     </AuthGuard>
   );

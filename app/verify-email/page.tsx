@@ -26,7 +26,9 @@ export default function VerifyEmailPage() {
         alert("Email verified successfully.");
         router.push("/login");
       } else {
-        alert("Your email is still not verified. Please click the link in your inbox first.");
+        alert(
+          "Your email is still not verified. Please click the link in your inbox first."
+        );
       }
     } catch (error: any) {
       alert(error.message);
@@ -41,30 +43,30 @@ export default function VerifyEmailPage() {
         <AuthSlideshow />
       </div>
 
-      <div className="flex items-center justify-center bg-gradient-to-br from-[#FF6D00] via-[#FF8F00] to-white px-8">
-        <div className="w-full max-w-md flex flex-col items-center">
+      <div className="flex items-center justify-center bg-canvas px-8 py-12">
+        <div className="w-full max-w-sm flex flex-col items-center">
           <SignLangBrand />
 
-          <div className="mt-10 w-full rounded-2xl bg-white/20 backdrop-blur-md p-6 shadow-xl text-center">
-            <h2 className="text-2xl font-bold text-white mb-4">
-              Verify Your Email
+          <div className="mt-8 w-full rounded-[var(--radius-lg)] border border-border bg-surface p-6 text-center shadow-[var(--shadow-card)]">
+            <h2 className="text-lg font-semibold text-fg">
+              Verify your email
             </h2>
 
-            <p className="text-white/90 leading-7">
-              We have sent a verification link to your email address.
-              Please open your inbox and click the verification link.
+            <p className="mt-3 text-sm leading-6 text-fg-body">
+              We&apos;ve sent a verification link to your email address. Open
+              your inbox and click the link to continue.
             </p>
 
             <button
               onClick={handleVerified}
               disabled={loading}
-              className="w-full mt-6 rounded-xl bg-white text-[#FF6D00] font-bold py-3 transition hover:scale-[1.01] disabled:opacity-70"
+              className="mt-6 w-full rounded-[var(--radius)] bg-accent py-2.5 text-sm font-semibold text-fg-on-accent transition hover:opacity-90 disabled:opacity-60"
             >
-              {loading ? "Checking..." : "I Have Verified My Email"}
+              {loading ? "Checking…" : "I have verified my email"}
             </button>
 
-            <button className="w-full mt-4 rounded-xl border border-white/50 text-white font-medium py-3">
-              Resend Verification Email
+            <button className="mt-3 w-full rounded-[var(--radius)] border border-border bg-surface py-2.5 text-sm font-medium text-fg transition hover:border-accent hover:text-accent">
+              Resend verification email
             </button>
           </div>
         </div>

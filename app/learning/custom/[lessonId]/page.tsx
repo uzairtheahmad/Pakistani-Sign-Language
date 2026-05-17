@@ -268,8 +268,8 @@ export default function CustomLessonPage() {
   if (loading) {
     return (
       <AuthGuard>
-        <div className="min-h-screen p-10 text-white">
-          Loading custom lesson...
+        <div className="flex min-h-screen items-center justify-center bg-canvas text-sm text-fg-muted">
+          Loading custom lesson…
         </div>
       </AuthGuard>
     );
@@ -278,7 +278,7 @@ export default function CustomLessonPage() {
   if (!lesson || !currentSign) {
     return (
       <AuthGuard>
-        <div className="min-h-screen p-10 text-white">
+        <div className="flex min-h-screen items-center justify-center bg-canvas text-sm text-fg-muted">
           Custom lesson not found.
         </div>
       </AuthGuard>
@@ -287,26 +287,29 @@ export default function CustomLessonPage() {
 
   return (
     <AuthGuard>
-      <div className="min-h-screen px-6 py-10">
-        <div className="mx-auto w-full max-w-7xl">
-          <div className="flex items-center justify-between">
+      <div className="min-h-screen bg-canvas">
+        <header className="sticky top-0 z-30 border-b border-border bg-canvas/85 backdrop-blur">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-3">
             <button
               onClick={() => router.push("/learning")}
-              className="rounded-xl bg-white px-5 py-2 font-bold text-[var(--theme-main)]"
+              className="text-xs font-medium text-fg-body hover:text-accent"
             >
               ← Back
             </button>
-
-            <h2 className="text-2xl font-bold text-white">
-              {lesson.title} ({currentIndex + 1}/{lessonSigns.length})
-            </h2>
-
-            <div />
+            <span className="text-sm font-semibold tracking-tight text-fg">
+              {lesson.title}{" "}
+              <span className="font-mono text-xs text-fg-muted">
+                ({currentIndex + 1}/{lessonSigns.length})
+              </span>
+            </span>
+            <div className="w-12" />
           </div>
+        </header>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="rounded-3xl bg-white/20 p-8 shadow-xl backdrop-blur-md">
-              <div className="h-80 w-full overflow-hidden rounded-2xl bg-white/70">
+        <main className="mx-auto w-full max-w-6xl px-6 py-10">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
+              <div className="h-80 w-full overflow-hidden rounded-[var(--radius)] border border-border bg-surface-muted">
                 <img
                   src={currentSign.imagePath}
                   alt={currentSign.modelLabel}
@@ -314,17 +317,17 @@ export default function CustomLessonPage() {
                 />
               </div>
 
-              <h3 className="mt-6 text-5xl font-bold text-white">
+              <h3 className="mt-6 text-3xl font-bold tracking-tight text-fg">
                 {currentSign.name}
               </h3>
 
-              <p className="mt-3 text-lg text-white/90">
+              <p className="mt-2 text-[15px] leading-7 text-fg-body">
                 {currentSign.meaning}
               </p>
             </div>
 
-            <div className="rounded-3xl bg-white/20 p-8 shadow-xl backdrop-blur-md">
-              <div className="relative h-80 w-full overflow-hidden rounded-2xl bg-black/30">
+            <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
+              <div className="relative h-80 w-full overflow-hidden rounded-[var(--radius)] border border-border bg-[#0b0b0f]">
                 <video
                   ref={videoRef}
                   autoPlay
@@ -334,58 +337,58 @@ export default function CustomLessonPage() {
                 />
 
                 {!cameraStarted && (
-                  <div className="absolute inset-0 flex items-center justify-center font-semibold text-white">
-                    Allow camera access...
+                  <div className="absolute inset-0 flex items-center justify-center text-sm font-medium text-white/90">
+                    Allow camera access…
                   </div>
                 )}
               </div>
 
-              <div className="mt-6 rounded-2xl bg-white/80 px-6 py-4 text-center text-lg font-bold text-[var(--theme-main)]">
-                {status}
+              <div className="mt-5 rounded-[var(--radius)] border border-border bg-surface-muted px-5 py-4 text-center">
+                <div className="text-sm font-semibold text-fg">{status}</div>
 
-                <div className="mt-2 text-sm text-gray-600">
-                  MediaPipe: {mediapipeReady ? "Loaded" : "Not Loaded"}
+                <div className="mt-2 text-xs text-fg-muted">
+                  MediaPipe: {mediapipeReady ? "Loaded" : "Not loaded"}
                 </div>
 
-                <div className="mt-1 text-sm text-gray-600">
-                  Hand: {handDetected ? "Detected" : "Not Detected"}
+                <div className="mt-1 text-xs text-fg-muted">
+                  Hand: {handDetected ? "Detected" : "Not detected"}
                 </div>
 
-                <div className="mt-1 text-sm text-gray-600">
+                <div className="mt-1 text-xs text-fg-muted">
                   Model: {modelStatus}
                 </div>
 
-                <div className="mt-1 text-sm text-gray-600">
+                <div className="mt-1 text-xs text-fg-muted">
                   Prediction: {predictedLabel}
                 </div>
 
-                <div className="mt-1 text-sm text-gray-600">
+                <div className="mt-1 text-xs text-fg-muted">
                   Confidence: {(predictionConfidence * 100).toFixed(1)}%
                 </div>
               </div>
 
               <button
                 onClick={async () => {
-  try {
-    setPredictedLabel("None");
-    setPredictionConfidence(0);
-    setHandDetected(false);
+                  try {
+                    setPredictedLabel("None");
+                    setPredictionConfidence(0);
+                    setHandDetected(false);
 
-    await loadOnnxModel();
+                    await loadOnnxModel();
 
-    setModelStatus("Loaded");
-  } catch (error) {
-    console.log(error);
-    setModelStatus("Failed");
-  }
-}}
-                className="mt-4 w-full rounded-xl bg-white py-3 font-bold text-[var(--theme-main)]"
+                    setModelStatus("Loaded");
+                  } catch (error) {
+                    console.log(error);
+                    setModelStatus("Failed");
+                  }
+                }}
+                className="mt-4 w-full rounded-[var(--radius)] bg-accent py-2.5 text-sm font-semibold text-fg-on-accent transition hover:opacity-90"
               >
                 Start
               </button>
             </div>
           </div>
-        </div>
+        </main>
       </div>
     </AuthGuard>
   );

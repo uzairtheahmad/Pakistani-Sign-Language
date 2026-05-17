@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-
 const images = [
   "/images/students/student1.jpeg",
   "/images/students/student2.jpeg",
@@ -23,22 +22,22 @@ export default function AuthSlideshow() {
   }, []);
 
   return (
-    <div className="relative h-full w-full overflow-hidden">
+    <div className="relative h-full w-full overflow-hidden bg-surface-muted">
       {validImages.map((image, index) => (
-  <img
-    key={image}
-    src={image}
-    alt={`Student slide ${index + 1}`}
-    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-      current === index ? "opacity-60" : "opacity-0"
-    }`}
-    onError={() => {
-      setValidImages((prev) => prev.filter((img) => img !== image));
-    }}
-  />
-))}
+        <img
+          key={image}
+          src={image}
+          alt={`Student slide ${index + 1}`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+            current === index ? "opacity-100" : "opacity-0"
+          }`}
+          onError={() => {
+            setValidImages((prev) => prev.filter((img) => img !== image));
+          }}
+        />
+      ))}
 
-      <div className="absolute inset-0 bg-black/20" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-black/10 to-transparent" />
     </div>
   );
 }
