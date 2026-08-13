@@ -53,7 +53,9 @@ export default function VerifyEmailPage() {
 
     try {
       await sendEmailVerification(auth.currentUser);
-      await modal.success("Verification email sent. Check your inbox.");
+      await modal.success(
+        "Verification email sent. Check your inbox, and your spam or junk folder if it is not there."
+      );
     } catch (error: any) {
       await modal.error(error.message);
     } finally {
@@ -77,6 +79,18 @@ export default function VerifyEmailPage() {
             <p className="lede mt-3 text-sm">
               We have sent a verification link to your email address. Open your
               inbox and click the link to continue.
+            </p>
+
+            <p
+              className="muted mt-4 rounded-[var(--radius-input)] border p-3 text-left text-xs leading-5"
+              style={{
+                borderColor: "var(--border)",
+                background: "var(--surface-2)",
+              }}
+            >
+              No email in your inbox? It very often lands in the{" "}
+              <strong style={{ color: "var(--text)" }}>spam or junk folder</strong>
+              . Check there first, mark it as “not spam”, and only then resend.
             </p>
 
             <button

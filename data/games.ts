@@ -15,4 +15,12 @@ export const games: Game[] = [
     href: "/runway",
     available: true,
   },
+  {
+    id: "sign-match",
+    name: "Sign Match",
+    description:
+      "A memory game. Flip cards two at a time and pair every hand sign with the letter it stands for.",
+    href: "/sign-match",
+    available: true,
+  },
 ];

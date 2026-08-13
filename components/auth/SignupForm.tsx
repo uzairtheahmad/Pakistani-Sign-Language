@@ -140,6 +140,16 @@ export default function SignupForm() {
         {busy ? "Creating account…" : "Sign up"}
       </button>
 
+      <p
+        className="muted mt-4 rounded-[var(--radius-input)] border p-3 text-xs leading-5"
+        style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}
+      >
+        After signing up we send you a verification email. It often lands in the{" "}
+        <strong style={{ color: "var(--text)" }}>spam or junk folder</strong>, so
+        if you do not see it in your inbox within a few minutes, check there and
+        mark it as “not spam”.
+      </p>
+
       <p className="faint mt-4 text-center text-xs leading-5">
         By creating an account you agree to how your data is handled, described
         in the{" "}

@@ -79,7 +79,7 @@ export default function LandingPage() {
             Learn Pakistan Sign Language
           </h1>
 
-          <p className="lede mx-auto mt-5 max-w-2xl">
+          <p className="lede mx-auto mt-5 max-w-3xl">
             Pakistan Sign Lang pairs structured lessons with camera-based practice,
             video tutorials and progress tracking. It was built for the students
             of the{" "}
@@ -87,7 +87,7 @@ export default function LandingPage() {
               href="https://www.facebook.com/p/Special-Education-Complex-Peshawar-100089578459921/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline"
+              className="whitespace-nowrap underline"
               style={{ color: "var(--accent)" }}
             >
               Special Education Complex Hayatabad
