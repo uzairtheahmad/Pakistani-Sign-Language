@@ -8,6 +8,11 @@ export type CognitiveQuestion = {
     | "response"
     | "engagement";
   question: string;
+  /**
+   * Negatively worded item: a high answer describes worse behaviour, so the
+   * raw score has to be flipped before it is averaged into the category.
+   */
+  invert?: boolean;
   options: {
     label: string;
     score: number;
@@ -34,6 +39,7 @@ export const cognitiveQuestions: CognitiveQuestion[] = [
     id: "q2",
     category: "attention",
     question: "How often did the student get distracted?",
+    invert: true,
     options: scale,
   },
   {
@@ -60,6 +66,7 @@ export const cognitiveQuestions: CognitiveQuestion[] = [
     id: "q6",
     category: "memory",
     question: "How easily did the student forget signs?",
+    invert: true,
     options: scale,
   },
 
@@ -94,6 +101,7 @@ export const cognitiveQuestions: CognitiveQuestion[] = [
     id: "q11",
     category: "learning",
     question: "How much repetition was needed to learn a sign?",
+    invert: true,
     options: scale,
   },
   {
@@ -114,6 +122,7 @@ export const cognitiveQuestions: CognitiveQuestion[] = [
     id: "q14",
     category: "response",
     question: "How often did the student hesitate before responding?",
+    invert: true,
     options: scale,
   },
   {
@@ -157,3 +166,42 @@ export const cognitiveQuestions: CognitiveQuestion[] = [
     options: scale,
   },
 ];
+
+export const MIN_SCORE = 1;
+export const MAX_SCORE = 5;
+
+export function calculateQuestionnaireScores(answers: Record<string, number>) {
+  const categories: Record<string, number[]> = {
+    attention: [],
+    memory: [],
+    motor: [],
+    learning: [],
+    response: [],
+    engagement: [],
+  };
+
+  cognitiveQuestions.forEach((q) => {
+    const score = answers[q.id];
+    if (!score) return;
+
+    categories[q.category].push(
+      q.invert ? MIN_SCORE + MAX_SCORE - score : score
+    );
+  });
+
+  const result: Record<string, number> = {};
+
+  Object.entries(categories).forEach(([category, scores]) => {
+    if (scores.length === 0) {
+      result[category] = 0;
+      return;
+    }
+
+    const average =
+      scores.reduce((sum, value) => sum + value, 0) / scores.length;
+
+    result[category] = Math.round((average / MAX_SCORE) * 100);
+  });
+
+  return result;
+}

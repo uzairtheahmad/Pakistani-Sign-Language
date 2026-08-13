@@ -1,9 +1,20 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import ModalProvider from "@/components/common/ModalProvider";
+import { ThemeProvider, themeModeScript } from "@/components/theme/ThemeContext";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-heading",
+});
 
 export const metadata: Metadata = {
-  title: "SignLang",
-  description: "Empowering Communication Beyond Words",
+  title: "Pakistan Sign Lang",
+  description: "Learn Pakistan Sign Language at your own pace.",
 };
 
 export default function RootLayout({
@@ -12,20 +23,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeModeScript }} />
       </head>
-      <body>{children}</body>
+      <body suppressHydrationWarning>
+        <ModalProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </ModalProvider>
+      </body>
     </html>
   );
 }

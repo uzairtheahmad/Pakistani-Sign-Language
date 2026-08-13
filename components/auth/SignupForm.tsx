@@ -6,11 +6,14 @@ import {
   sendEmailVerification,
 } from "firebase/auth";
 import { useRouter } from "next/navigation";
-
 import Link from "next/link";
 import { useState } from "react";
+import { useModal } from "@/components/common/ModalProvider";
 
 export default function SignupForm() {
+  const router = useRouter();
+  const modal = useModal();
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
@@ -18,96 +21,138 @@ export default function SignupForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const router = useRouter();
+  async function handleSignup() {
+    if (password !== confirmPassword) {
+      await modal.error("The passwords do not match.");
+      return;
+    }
 
-  const inputClass =
-    "w-full rounded-[var(--radius)] border border-border bg-surface px-3.5 py-2.5 text-sm text-fg outline-none placeholder:text-fg-muted focus:border-accent";
+    setBusy(true);
+
+    try {
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      if (userCredential.user) {
+        await sendEmailVerification(userCredential.user);
+      }
+
+      router.push("/verify-email");
+    } catch (error: any) {
+      await modal.error(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
-    <div className="mt-8 w-full rounded-[var(--radius-lg)] border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
-      <input
-        type="text"
-        placeholder="Full Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        className={`mb-3 ${inputClass}`}
-      />
-
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        className={`mb-3 ${inputClass}`}
-      />
-
-      <div className="relative mb-3">
+    <div className="mt-10 w-full">
+      <div className="mb-4">
+        <label className="field-label" htmlFor="signup-name">
+          Full name
+        </label>
         <input
-          type={showPassword ? "text" : "password"}
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className={`pr-16 ${inputClass}`}
+          id="signup-name"
+          type="text"
+          suppressHydrationWarning
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          className="input"
         />
-        <button
-          type="button"
-          onClick={() => setShowPassword((prev) => !prev)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-accent hover:underline"
-        >
-          {showPassword ? "Hide" : "Show"}
-        </button>
       </div>
 
-      <div className="relative mb-4">
+      <div className="mb-4">
+        <label className="field-label" htmlFor="signup-email">
+          Email
+        </label>
         <input
-          type={showConfirm ? "text" : "password"}
-          placeholder="Confirm Password"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          className={`pr-16 ${inputClass}`}
+          id="signup-email"
+          type="email"
+          suppressHydrationWarning
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          className="input"
         />
-        <button
-          type="button"
-          onClick={() => setShowConfirm((prev) => !prev)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-accent hover:underline"
-        >
-          {showConfirm ? "Hide" : "Show"}
-        </button>
+      </div>
+
+      <div className="mb-4">
+        <label className="field-label" htmlFor="signup-password">
+          Password
+        </label>
+        <div className="relative">
+          <input
+            id="signup-password"
+            type={showPassword ? "text" : "password"}
+            suppressHydrationWarning
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            className="input pr-16"
+          />
+          <button
+            type="button"
+            suppressHydrationWarning
+            onClick={() => setShowPassword((prev) => !prev)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-medium"
+            style={{ color: "var(--accent)" }}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </div>
+      </div>
+
+      <div className="mb-6">
+        <label className="field-label" htmlFor="signup-confirm">
+          Confirm password
+        </label>
+        <div className="relative">
+          <input
+            id="signup-confirm"
+            type={showConfirm ? "text" : "password"}
+            suppressHydrationWarning
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+            className="input pr-16"
+          />
+          <button
+            type="button"
+            suppressHydrationWarning
+            onClick={() => setShowConfirm((prev) => !prev)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-medium"
+            style={{ color: "var(--accent)" }}
+          >
+            {showConfirm ? "Hide" : "Show"}
+          </button>
+        </div>
       </div>
 
       <button
-        onClick={async () => {
-          if (password !== confirmPassword) {
-            alert("Passwords do not match");
-            return;
-          }
-
-          try {
-            const userCredential = await createUserWithEmailAndPassword(
-              auth,
-              email,
-              password
-            );
-
-            if (userCredential.user) {
-              await sendEmailVerification(userCredential.user);
-            }
-
-            router.push("/verify-email");
-          } catch (error: any) {
-            alert(error.message);
-          }
-        }}
-        className="w-full rounded-[var(--radius)] bg-accent py-2.5 text-sm font-semibold text-fg-on-accent transition hover:opacity-90"
+        type="button"
+        suppressHydrationWarning
+        onClick={handleSignup}
+        disabled={busy}
+        className="btn btn-primary btn-block"
       >
-        Sign Up
+        {busy ? "Creating account…" : "Sign up"}
       </button>
 
-      <p className="mt-4 text-center text-sm text-fg-body">
+      <p className="faint mt-4 text-center text-xs leading-5">
+        By creating an account you agree to how your data is handled, described
+        in the{" "}
+        <Link href="/privacy-notice" className="underline">
+          privacy notice
+        </Link>
+        .
+      </p>
+
+      <p className="muted mt-4 text-center text-sm">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-accent hover:underline">
-          Login
+        <Link href="/login" className="font-medium" style={{ color: "var(--accent)" }}>
+          Log in
         </Link>
       </p>
     </div>

@@ -22,7 +22,7 @@ export default function AuthSlideshow() {
   }, []);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-surface-muted">
+    <div className="relative h-full w-full overflow-hidden bg-[var(--surface-2)]">
       {validImages.map((image, index) => (
         <img
           key={image}
@@ -36,8 +36,6 @@ export default function AuthSlideshow() {
           }}
         />
       ))}
-
-      <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-black/10 to-transparent" />
     </div>
   );
 }

@@ -3,73 +3,97 @@
 import { auth } from "@/lib/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useRouter } from "next/navigation";
-
 import Link from "next/link";
 import { useState } from "react";
+import { useModal } from "@/components/common/ModalProvider";
 
 export default function LoginForm() {
-  const [showPassword, setShowPassword] = useState(false);
+  const router = useRouter();
+  const modal = useModal();
 
+  const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const router = useRouter();
+  async function handleLogin() {
+    setBusy(true);
+
+    try {
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      if (!userCredential.user.emailVerified) {
+        await modal.error("Please verify your email address first.");
+        return;
+      }
+
+      router.push("/learning");
+    } catch (error: any) {
+      await modal.error(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
-    <div className="mt-8 w-full rounded-[var(--radius-lg)] border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        className="mb-3 w-full rounded-[var(--radius)] border border-border bg-surface px-3.5 py-2.5 text-sm text-fg outline-none placeholder:text-fg-muted focus:border-accent"
-      />
-
-      <div className="relative mb-4">
+    <div className="mt-10 w-full">
+      <div className="mb-4">
+        <label className="field-label" htmlFor="login-email">
+          Email
+        </label>
         <input
-          type={showPassword ? "text" : "password"}
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-[var(--radius)] border border-border bg-surface px-3.5 py-2.5 pr-16 text-sm text-fg outline-none placeholder:text-fg-muted focus:border-accent"
+          id="login-email"
+          type="email"
+          suppressHydrationWarning
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          className="input"
         />
-        <button
-          type="button"
-          onClick={() => setShowPassword((prev) => !prev)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-accent hover:underline"
-        >
-          {showPassword ? "Hide" : "Show"}
-        </button>
+      </div>
+
+      <div className="mb-6">
+        <label className="field-label" htmlFor="login-password">
+          Password
+        </label>
+        <div className="relative">
+          <input
+            id="login-password"
+            type={showPassword ? "text" : "password"}
+            suppressHydrationWarning
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            className="input pr-16"
+          />
+          <button
+            type="button"
+            suppressHydrationWarning
+            onClick={() => setShowPassword((prev) => !prev)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-medium"
+            style={{ color: "var(--accent)" }}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </div>
       </div>
 
       <button
-        onClick={async () => {
-          try {
-            const userCredential = await signInWithEmailAndPassword(
-              auth,
-              email,
-              password
-            );
-
-            if (!userCredential.user.emailVerified) {
-              alert("Please verify your email first.");
-              return;
-            }
-
-            router.push("/home");
-          } catch (error: any) {
-            alert(error.message);
-          }
-        }}
-        className="w-full rounded-[var(--radius)] bg-accent py-2.5 text-sm font-semibold text-fg-on-accent transition hover:opacity-90"
+        type="button"
+        suppressHydrationWarning
+        onClick={handleLogin}
+        disabled={busy}
+        className="btn btn-primary btn-block"
       >
-        Login
+        {busy ? "Signing in…" : "Log in"}
       </button>
 
-      <p className="mt-4 text-center text-sm text-fg-body">
-        Don&apos;t have an account?{" "}
-        <Link href="/signup" className="font-medium text-accent hover:underline">
-          Sign Up
+      <p className="muted mt-6 text-center text-sm">
+        Do not have an account?{" "}
+        <Link href="/signup" className="font-medium" style={{ color: "var(--accent)" }}>
+          Sign up
         </Link>
       </p>
     </div>

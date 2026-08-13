@@ -4,7 +4,8 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Text, useAnimations, useGLTF } from "@react-three/drei";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import AuthGuard from "@/components/common/AuthGuard";
 
 type Lane = -1 | 0 | 1;
 
@@ -14,12 +15,31 @@ const laneX: Record<Lane, number> = {
   1: 2.5,
 };
 
+/**
+ * The 3D text sits on a light background, so it has to be dark. This is a
+ * single hard-coded value and will be wrong in dark mode: driving it from the
+ * theme would need the accent/text tokens read into the canvas.
+ */
+const SCENE_TEXT = "#1a1a1a";
+
+const PAUSE_KEYS = ["p", "P", "Escape"];
+const HANDLED_KEYS = [
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowUp",
+  " ",
+  "Enter",
+  ...PAUSE_KEYS,
+];
+
 function Runner({
   lane,
   playerY,
+  paused,
 }: {
   lane: Lane;
   playerY: React.MutableRefObject<number>;
+  paused: boolean;
 }) {
   const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF("/models/runner.glb");
@@ -34,8 +54,13 @@ function Runner({
     };
   }, [actions]);
 
+  useEffect(() => {
+    const firstAction = Object.values(actions)[0];
+    if (firstAction) firstAction.paused = paused;
+  }, [actions, paused]);
+
   useFrame(() => {
-    if (!group.current) return;
+    if (paused || !group.current) return;
 
     group.current.position.x = THREE.MathUtils.lerp(
       group.current.position.x,
@@ -67,11 +92,7 @@ function Road() {
       </mesh>
 
       {[-1.25, 1.25].map((x) => (
-        <mesh
-          key={x}
-          rotation={[-Math.PI / 2, 0, 0]}
-          position={[x, 0.01, -18]}
-        >
+        <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.01, -18]}>
           <planeGeometry args={[0.08, 80]} />
           <meshStandardMaterial color="#ffffff" />
         </mesh>
@@ -89,15 +110,7 @@ function Obstacle({ lane, z }: { lane: Lane; z: number }) {
   );
 }
 
-function SignCard({
-  lane,
-  z,
-  name,
-}: {
-  lane: Lane;
-  z: number;
-  name: string;
-}) {
+function SignCard({ lane, z, name }: { lane: Lane; z: number; name: string }) {
   return (
     <group position={[laneX[lane], 2.2, z]}>
       <mesh>
@@ -123,7 +136,15 @@ function SignCard({
   );
 }
 
-function GameScene() {
+function GameScene({
+  paused,
+  onTogglePause,
+  onResume,
+}: {
+  paused: boolean;
+  onTogglePause: () => void;
+  onResume: () => void;
+}) {
   const [lane, setLane] = useState<Lane>(0);
   const [jumping, setJumping] = useState(false);
   const [gameOver, setGameOver] = useState(false);
@@ -133,6 +154,7 @@ function GameScene() {
   const laneRef = useRef<Lane>(0);
   const jumpRef = useRef(false);
   const gameOverRef = useRef(false);
+  const pausedRef = useRef(false);
   const speedRef = useRef(0.22);
 
   const jumpVelocityRef = useRef(0);
@@ -157,9 +179,7 @@ function GameScene() {
 
   useEffect(() => {
     const savedHighScore = localStorage.getItem("signRunnerHighScore");
-    if (savedHighScore) {
-      setHighScore(Number(savedHighScore));
-    }
+    if (savedHighScore) setHighScore(Number(savedHighScore));
 
     cardSoundRef.current = new Audio("/sounds/card.mp3");
     cardSoundRef.current.volume = 0.75;
@@ -185,11 +205,18 @@ function GameScene() {
 
   useEffect(() => {
     gameOverRef.current = gameOver;
-
-    if (gameOver) {
-      bgMusicRef.current?.pause();
-    }
+    if (gameOver) bgMusicRef.current?.pause();
   }, [gameOver]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+
+    if (paused) {
+      bgMusicRef.current?.pause();
+    } else if (musicStarted && !gameOverRef.current) {
+      bgMusicRef.current?.play().catch(() => {});
+    }
+  }, [paused, musicStarted]);
 
   const startMusic = () => {
     if (musicStarted) return;
@@ -210,6 +237,7 @@ function GameScene() {
   };
 
   const jump = () => {
+    if (pausedRef.current) return;
     if (!isGroundedRef.current || gameOverRef.current) return;
 
     startMusic();
@@ -220,11 +248,13 @@ function GameScene() {
   };
 
   const moveLeft = () => {
+    if (pausedRef.current) return;
     startMusic();
     setLane((prev) => (prev > -1 ? ((prev - 1) as Lane) : prev));
   };
 
   const moveRight = () => {
+    if (pausedRef.current) return;
     startMusic();
     setLane((prev) => (prev < 1 ? ((prev + 1) as Lane) : prev));
   };
@@ -240,6 +270,7 @@ function GameScene() {
     isGroundedRef.current = true;
     setObstacles([]);
     setCards([]);
+    onResume();
 
     if (bgMusicRef.current) {
       bgMusicRef.current.currentTime = 0;
@@ -250,22 +281,27 @@ function GameScene() {
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
+      // Without this, arrows and space scroll the page while playing.
+      if (HANDLED_KEYS.includes(e.key)) e.preventDefault();
+
+      if (PAUSE_KEYS.includes(e.key)) {
+        if (!gameOverRef.current) onTogglePause();
+        return;
+      }
+
       if (e.key === "ArrowLeft") moveLeft();
       if (e.key === "ArrowRight") moveRight();
       if (e.key === "ArrowUp" || e.key === " ") jump();
-
-      if (e.key === "Enter" && gameOverRef.current) {
-        resetGame();
-      }
+      if (e.key === "Enter" && gameOverRef.current) resetGame();
     };
 
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [musicStarted]);
+  }, [musicStarted, onTogglePause]);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      if (gameOverRef.current) return;
+      if (gameOverRef.current || pausedRef.current) return;
 
       const lanes: Lane[] = [-1, 0, 1];
 
@@ -292,7 +328,7 @@ function GameScene() {
   }, [signs]);
 
   useFrame(() => {
-    if (gameOverRef.current) return;
+    if (gameOverRef.current || pausedRef.current) return;
 
     if (!isGroundedRef.current) {
       playerYRef.current += jumpVelocityRef.current;
@@ -370,7 +406,7 @@ function GameScene() {
       <Road />
 
       <Suspense fallback={null}>
-        <Runner lane={lane} playerY={playerYRef} />
+        <Runner lane={lane} playerY={playerYRef} paused={paused} />
       </Suspense>
 
       {obstacles.map((o) => (
@@ -384,17 +420,23 @@ function GameScene() {
       <ambientLight intensity={0.8} />
       <directionalLight position={[0, 8, 5]} intensity={1.5} />
 
-      <Text position={[-4, 3, 2]} fontSize={0.6} color="#ffffff">
+      <Text position={[-4, 3, 2]} fontSize={0.6} color={SCENE_TEXT}>
         Score: {score}
       </Text>
 
-      <Text position={[4, 3, 2]} fontSize={0.42} color="#ffffff">
+      <Text position={[4, 3, 2]} fontSize={0.42} color={SCENE_TEXT}>
         Record: {highScore}
       </Text>
 
+      {paused && !gameOver && (
+        <Text position={[0, 3.5, 1]} fontSize={0.65} color={SCENE_TEXT}>
+          Paused
+        </Text>
+      )}
+
       {gameOver && (
-        <Text position={[0, 3.5, 1]} fontSize={0.65} color="#ffffff">
-          Game Over - Press Enter
+        <Text position={[0, 3.5, 1]} fontSize={0.65} color={SCENE_TEXT}>
+          Game Over. Press Enter
         </Text>
       )}
 
@@ -404,50 +446,79 @@ function GameScene() {
 }
 
 export default function GamePage() {
-  const router = useRouter();
+  const [paused, setPaused] = useState(false);
+
+  // Buttons keep focus after a click, so a later space press would re-activate
+  // the focused button instead of only jumping.
+  const dispatch = (
+    event: React.MouseEvent<HTMLButtonElement>,
+    key: string
+  ) => {
+    event.currentTarget.blur();
+    window.dispatchEvent(new KeyboardEvent("keydown", { key }));
+  };
 
   return (
-    <main className="relative h-screen w-full overflow-hidden bg-canvas">
-      <button
-        onClick={() => router.push("/home")}
-        className="absolute top-4 left-4 z-[100] rounded-[var(--radius-sm)] border border-border bg-surface px-3 py-1.5 text-xs font-medium text-fg shadow-[var(--shadow-md)] transition hover:border-accent hover:text-accent"
-      >
-        ← Back
-      </button>
-      <Canvas camera={{ position: [0, 4, 8], fov: 55 }}>
-        <GameScene />
-      </Canvas>
+    <AuthGuard>
+      <main className="page relative h-screen w-full overflow-hidden">
+        <div className="absolute left-4 top-4 z-[100] flex gap-2">
+          <Link href="/games" className="btn btn-sm">
+            ← Games
+          </Link>
 
-      <div className="absolute bottom-6 left-1/2 z-50 flex -translate-x-1/2 gap-3">
-        <button
-          onClick={() =>
-            window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft" }))
-          }
-          className="rounded-[var(--radius)] border border-border bg-surface px-4 py-2.5 text-sm font-medium text-fg shadow-[var(--shadow-md)] transition hover:border-accent hover:text-accent"
-        >
-          ← Left
-        </button>
+          <button
+            type="button"
+            suppressHydrationWarning
+            onClick={(event) => {
+              event.currentTarget.blur();
+              setPaused((prev) => !prev);
+            }}
+            aria-pressed={paused}
+            className="btn btn-sm"
+          >
+            {paused ? "Resume" : "Pause"}
+          </button>
+        </div>
 
-        <button
-          onClick={() =>
-            window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp" }))
-          }
-          className="rounded-[var(--radius)] bg-accent px-4 py-2.5 text-sm font-semibold text-fg-on-accent shadow-[var(--shadow-md)] transition hover:opacity-90"
-        >
-          ↑ Jump
-        </button>
+        <Canvas camera={{ position: [0, 4, 8], fov: 55 }}>
+          <GameScene
+            paused={paused}
+            onTogglePause={() => setPaused((prev) => !prev)}
+            onResume={() => setPaused(false)}
+          />
+        </Canvas>
 
-        <button
-          onClick={() =>
-            window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }))
-          }
-          className="rounded-[var(--radius)] border border-border bg-surface px-4 py-2.5 text-sm font-medium text-fg shadow-[var(--shadow-md)] transition hover:border-accent hover:text-accent"
-        >
-          Right →
-        </button>
-      </div>
-    </main>
+        <div className="absolute bottom-6 left-1/2 z-50 flex -translate-x-1/2 gap-3">
+          <button
+            type="button"
+            suppressHydrationWarning
+            onClick={(event) => dispatch(event, "ArrowLeft")}
+            className="btn"
+          >
+            ← Left
+          </button>
+
+          <button
+            type="button"
+            suppressHydrationWarning
+            onClick={(event) => dispatch(event, "ArrowUp")}
+            className="btn btn-primary"
+          >
+            ↑ Jump
+          </button>
+
+          <button
+            type="button"
+            suppressHydrationWarning
+            onClick={(event) => dispatch(event, "ArrowRight")}
+            className="btn"
+          >
+            Right →
+          </button>
+        </div>
+      </main>
+    </AuthGuard>
   );
-} 
+}
 
 useGLTF.preload("/models/runner.glb");

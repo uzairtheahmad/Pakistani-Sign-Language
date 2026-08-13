@@ -2,17 +2,22 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { sendEmailVerification } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import SignLangBrand from "@/components/brand/SignLangBrand";
 import AuthSlideshow from "@/components/auth/AuthSlideshow";
+import { useModal } from "@/components/common/ModalProvider";
 
 export default function VerifyEmailPage() {
   const router = useRouter();
+  const modal = useModal();
+
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
 
   async function handleVerified() {
     if (!auth.currentUser) {
-      alert("No user found. Please sign up again.");
+      await modal.error("No signed-in account found. Please sign up again.");
       router.push("/signup");
       return;
     }
@@ -23,50 +28,75 @@ export default function VerifyEmailPage() {
       await auth.currentUser.reload();
 
       if (auth.currentUser.emailVerified) {
-        alert("Email verified successfully.");
+        await modal.success("Email verified. You can log in now.");
         router.push("/login");
       } else {
-        alert(
-          "Your email is still not verified. Please click the link in your inbox first."
+        await modal.error(
+          "That email is still not verified. Open the link in your inbox first."
         );
       }
     } catch (error: any) {
-      alert(error.message);
+      await modal.error(error.message);
     } finally {
       setLoading(false);
     }
   }
 
+  async function handleResend() {
+    if (!auth.currentUser) {
+      await modal.error("No signed-in account found. Please sign up again.");
+      router.push("/signup");
+      return;
+    }
+
+    setResending(true);
+
+    try {
+      await sendEmailVerification(auth.currentUser);
+      await modal.success("Verification email sent. Check your inbox.");
+    } catch (error: any) {
+      await modal.error(error.message);
+    } finally {
+      setResending(false);
+    }
+  }
+
   return (
-    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2">
-      <div className="hidden lg:block h-screen">
+    <div className="grid min-h-screen w-full grid-cols-1 lg:grid-cols-2">
+      <div className="hidden h-screen lg:block">
         <AuthSlideshow />
       </div>
 
-      <div className="flex items-center justify-center bg-canvas px-8 py-12">
-        <div className="w-full max-w-sm flex flex-col items-center">
+      <div className="flex items-center justify-center px-8 py-16">
+        <div className="flex w-full max-w-sm flex-col items-center">
           <SignLangBrand />
 
-          <div className="mt-8 w-full rounded-[var(--radius-lg)] border border-border bg-surface p-6 text-center shadow-[var(--shadow-card)]">
-            <h2 className="text-lg font-semibold text-fg">
-              Verify your email
-            </h2>
+          <div className="card mt-10 w-full text-center">
+            <h2 className="section-title">Verify your email</h2>
 
-            <p className="mt-3 text-sm leading-6 text-fg-body">
-              We&apos;ve sent a verification link to your email address. Open
-              your inbox and click the link to continue.
+            <p className="lede mt-3 text-sm">
+              We have sent a verification link to your email address. Open your
+              inbox and click the link to continue.
             </p>
 
             <button
+              type="button"
+              suppressHydrationWarning
               onClick={handleVerified}
               disabled={loading}
-              className="mt-6 w-full rounded-[var(--radius)] bg-accent py-2.5 text-sm font-semibold text-fg-on-accent transition hover:opacity-90 disabled:opacity-60"
+              className="btn btn-primary btn-block mt-6"
             >
               {loading ? "Checking…" : "I have verified my email"}
             </button>
 
-            <button className="mt-3 w-full rounded-[var(--radius)] border border-border bg-surface py-2.5 text-sm font-medium text-fg transition hover:border-accent hover:text-accent">
-              Resend verification email
+            <button
+              type="button"
+              suppressHydrationWarning
+              onClick={handleResend}
+              disabled={resending}
+              className="btn btn-block mt-3"
+            >
+              {resending ? "Sending…" : "Resend verification email"}
             </button>
           </div>
         </div>

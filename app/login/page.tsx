@@ -4,13 +4,13 @@ import LoginForm from "@/components/auth/LoginForm";
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2">
-      <div className="hidden lg:block h-screen">
+    <div className="grid min-h-screen w-full grid-cols-1 lg:grid-cols-2">
+      <div className="hidden h-screen lg:block">
         <AuthSlideshow />
       </div>
 
-      <div className="flex items-center justify-center bg-canvas px-8 py-12">
-        <div className="w-full max-w-sm flex flex-col items-center">
+      <div className="flex items-center justify-center px-8 py-16">
+        <div className="flex w-full max-w-sm flex-col items-center">
           <SignLangBrand />
 
           <LoginForm />

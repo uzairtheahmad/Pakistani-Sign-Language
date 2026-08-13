@@ -65,3 +65,18 @@ export const tests = {
     },
   ],
 };
+export type TestSign = {
+  id: string;
+  name: string;
+  modelLabel: string;
+  meaning: string;
+};
+
+/** Test numbers in order. Adding a test above surfaces it everywhere. */
+export const testIds = Object.keys(tests)
+  .map(Number)
+  .sort((a, b) => a - b);
+
+export function getTestSigns(id: number): TestSign[] | undefined {
+  return (tests as Record<number, TestSign[]>)[id];
+}

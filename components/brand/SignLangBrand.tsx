@@ -6,16 +6,14 @@ import handWave from "./animations/hand_wave.json";
 export default function SignLangBrand() {
   return (
     <div className="flex flex-col items-center justify-center text-center">
-      <div className="w-16 h-16 mb-3">
+      <div className="h-14 w-14">
         <Lottie animationData={handWave} loop />
       </div>
 
-      <h1 className="text-4xl font-bold tracking-tight text-fg">
-        SignLang
-      </h1>
+      <h1 className="mt-2 text-3xl">Pakistan Sign Lang</h1>
 
-      <p className="mt-2 text-sm italic text-fg-muted">
-        Empowering Communication Beyond Words
+      <p className="muted mt-2 text-sm">
+        Learn Pakistan Sign Language at your own pace
       </p>
     </div>
   );

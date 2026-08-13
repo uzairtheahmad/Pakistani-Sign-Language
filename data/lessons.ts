@@ -1,3 +1,11 @@
+export type LessonSign = {
+  id: string;
+  name: string;
+  modelLabel: string;
+  meaning: string;
+  imagePath: string;
+};
+
 export const lessons = {
   1: [
     {
@@ -75,3 +83,11 @@ export const lessons = {
 ],
   
 };
+/** Lesson numbers in order. Adding a lesson above surfaces it everywhere. */
+export const lessonIds = Object.keys(lessons)
+  .map(Number)
+  .sort((a, b) => a - b);
+
+export function getLessonSigns(id: number): LessonSign[] | undefined {
+  return (lessons as Record<number, LessonSign[]>)[id];
+}

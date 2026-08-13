@@ -1,185 +1,146 @@
 import Link from "next/link";
 import {
   FaBookOpen,
-  FaClipboardCheck,
-  FaVideo,
-  FaGamepad,
-  FaChartLine,
   FaBrain,
+  FaChartLine,
+  FaClipboardCheck,
+  FaGamepad,
+  FaVideo,
 } from "react-icons/fa";
 
 const features = [
   {
-    title: "Structured Lessons",
+    title: "Structured lessons",
     subtitle:
-      "Step-by-step PSL lessons grouped by topic, from the alphabet to everyday phrases.",
+      "PSL signs introduced a few at a time, in a fixed order, with the next set unlocking as you go.",
     icon: FaBookOpen,
   },
   {
-    title: "AI Evaluation",
+    title: "Evaluation",
     subtitle:
-      "Practice signs in front of your camera and get instant, AI-powered feedback.",
+      "Perform each sign in front of the camera and get an immediate result.",
     icon: FaClipboardCheck,
   },
   {
-    title: "Video Tutorials",
+    title: "Video tutorials",
     subtitle:
-      "Short, focused videos covering different sign categories at your own pace.",
+      "Short clips covering the alphabet, fruits, birds, colours and more.",
     icon: FaVideo,
   },
   {
-    title: "Runway Game",
+    title: "Games",
     subtitle:
-      "An endless flash-card game that turns practice into a high-score challenge.",
+      "An endless runner that turns sign practice into a high-score challenge.",
     icon: FaGamepad,
   },
   {
-    title: "Progress Tracking",
-    subtitle:
-      "See completed lessons, test scores, and where to focus next.",
+    title: "Progress",
+    subtitle: "Completed lessons, test scores, and what to try next.",
     icon: FaChartLine,
   },
   {
-    title: "Cognitive Analysis",
+    title: "Cognitive analysis",
     subtitle:
-      "Dashboard insights from your gameplay and learning performance.",
+      "A teaching aid that combines a teacher's observations with recorded progress.",
     icon: FaBrain,
   },
 ];
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-canvas">
-      <header className="sticky top-0 z-30 border-b border-border bg-canvas/85 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-3">
-          <span className="text-sm font-semibold tracking-tight text-fg">
-            SignLang
-          </span>
+    <div className="page">
+      <header className="border-b border-[var(--border)]">
+        <div className="shell flex items-center justify-between py-4">
+          <div>
+            <span className="block font-[family-name:var(--font-heading)] text-lg font-bold tracking-tight">
+              PSL
+            </span>
+            <span className="faint block text-[10px] font-medium uppercase tracking-[0.16em]">
+              Pakistan Sign Language
+            </span>
+          </div>
+
           <nav className="flex items-center gap-2">
-            <Link
-              href="/login"
-              className="rounded-[var(--radius-sm)] border border-border bg-surface px-3 py-1.5 text-xs font-medium text-fg transition hover:border-accent hover:text-accent"
-            >
+            <Link href="/login" className="btn btn-sm">
               Log in
             </Link>
-            <Link
-              href="/signup"
-              className="rounded-[var(--radius-sm)] bg-accent px-3 py-1.5 text-xs font-medium text-fg-on-accent transition hover:opacity-90"
-            >
+            <Link href="/signup" className="btn btn-sm btn-primary">
               Sign up
             </Link>
           </nav>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl px-6 pb-20">
-        <section className="flex flex-col items-center pt-20 pb-12 text-center">
-          <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-fg sm:text-5xl lg:text-6xl">
-            Start signing today
+      <main className="shell pb-20">
+        <section className="py-20 text-center">
+          <h1 className="page-title text-4xl sm:text-5xl">
+            Learn Pakistan Sign Language
           </h1>
 
-          <p className="mt-5 max-w-2xl text-[15px] leading-7 text-fg-body sm:text-base">
-            SignLang is an interactive web platform that pairs structured PSL
-            lessons with AI-powered evaluation, video tutorials, and a flash-card
-            game  so anyone can build real fluency, on any schedule.
+          <p className="lede mx-auto mt-5 max-w-2xl">
+            Pakistan Sign Lang pairs structured lessons with camera-based practice,
+            video tutorials and progress tracking. It was built for the students
+            of the{" "}
+            <a
+              href="https://www.facebook.com/p/Special-Education-Complex-Peshawar-100089578459921/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              style={{ color: "var(--accent)" }}
+            >
+              Special Education Complex Hayatabad
+            </a>
+            .
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/signup"
-              className="rounded-[var(--radius-sm)] bg-accent px-5 py-2.5 text-sm font-semibold text-fg-on-accent transition hover:opacity-90"
-            >
-              Get started - it's free
+          <div className="mt-8">
+            <Link href="/signup" className="btn btn-primary">
+              Create a free account
             </Link>
           </div>
         </section>
 
-        <section className="border-t border-border pt-10">
-          <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-fg-muted">
-            What's inside
-          </h2>
+        <section className="border-t border-[var(--border)] pt-10">
+          <h2 className="section-title">What is inside</h2>
 
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {features.map(({ title, subtitle, icon: Icon }) => (
-              <div
-                key={title}
-                className="rounded-[var(--radius-lg)] border border-border bg-surface p-5"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius)] bg-accent-soft text-accent">
-                    <Icon className="text-lg" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-base font-semibold tracking-tight text-fg">
-                      {title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-fg-body">
-                      {subtitle}
-                    </p>
-                  </div>
-                </div>
+              <div key={title} className="card">
+                <Icon aria-hidden="true" style={{ color: "var(--accent)" }} />
+                <h3 className="section-title mt-3 text-base">{title}</h3>
+                <p className="muted mt-1 text-sm">{subtitle}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="mt-14 border-t border-border pt-10">
-          <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-fg-muted">
-            About the project
-          </h2>
+        <section className="mt-14 border-t border-[var(--border)] pt-10">
+          <h2 className="section-title">Your camera stays on your device</h2>
 
-          <div className="mt-6 rounded-[var(--radius-lg)] border border-border bg-surface p-6">
-            <p className="text-[15px] leading-7 text-fg-body">
-              SignLang was initiated in collaboration with the{" "}
-              <span className="font-semibold text-fg">
-                Special Education Complex Hayatabad
-              </span>
-              , an educational institute supporting students with speech
-              impairments. The platform brings the institute's specialized
-              teaching approach to a wider audience through structured lessons,
-              AI-powered feedback, and real-time evaluation.
-            </p>
-          </div>
-        </section>
-
-        <section className="mt-14 rounded-[var(--radius-lg)] border border-accent-border bg-accent-soft p-8 text-center">
-          <h2 className="text-2xl font-bold tracking-tight text-fg sm:text-3xl">
-            Ready to start signing?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-fg-body">
-            Create a free account and jump into your first lesson in minutes.
+          <p className="lede mt-3 max-w-2xl">
+            Sign recognition runs entirely in the browser. Video is never
+            uploaded. Only your scores are saved.{" "}
+            <Link
+              href="/privacy-notice"
+              className="underline"
+              style={{ color: "var(--accent)" }}
+            >
+              Read the privacy notice
+            </Link>
+            .
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/signup"
-              className="rounded-[var(--radius-sm)] bg-accent px-5 py-2.5 text-sm font-semibold text-fg-on-accent transition hover:opacity-90"
-            >
-              Create account
-            </Link>
-            <Link
-              href="/login"
-              className="rounded-[var(--radius-sm)] border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-accent hover:text-accent"
-            >
-              Log in
-            </Link>
-          </div>
         </section>
       </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-fg-muted sm:flex-row">
-          <span>
-            © SignLang · Build by{" "}
-            <a
-              href="https://www.linkedin.com/in/uzairkbrr"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-accent hover:underline"
-            >
-              Uzair Ahmad
-            </a>
+      <footer className="border-t border-[var(--border)]">
+        <div className="shell flex flex-col items-center justify-between gap-2 py-6 text-sm sm:flex-row">
+          <span className="faint">
+            Built and donated as a volunteer project for the Special Education
+            Complex Hayatabad.
           </span>
-          <span>Built for Pakistan Sign Language learners.</span>
+          <Link href="/privacy-notice" className="faint hover:underline">
+            Privacy notice
+          </Link>
         </div>
       </footer>
     </div>

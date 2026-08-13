@@ -3,6 +3,7 @@ type ProtectedCardProps = {
   subtitle: string;
   locked?: boolean;
   completed?: boolean;
+  status?: string;
   onClick: () => void;
 };
 
@@ -11,29 +12,27 @@ export default function ProtectedCard({
   subtitle,
   locked = false,
   completed = false,
+  status,
   onClick,
 }: ProtectedCardProps) {
   return (
-    <div
-      onClick={() => {
-        if (!locked) onClick();
-      }}
-      className={`rounded-[var(--radius-lg)] border bg-surface p-5 transition ${
-        locked
-          ? "cursor-not-allowed border-border opacity-60"
-          : "cursor-pointer border-border hover:-translate-y-px hover:border-accent hover:shadow-[var(--shadow-card)]"
-      }`}
+    <button
+      type="button"
+      suppressHydrationWarning
+      disabled={locked}
+      onClick={onClick}
+      className="card-interactive w-full"
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-base font-semibold tracking-tight text-fg">
-          {title}
-        </h3>
-        <span className="text-sm font-medium text-fg-muted">
-          {completed ? "✓" : locked ? "🔒" : ""}
-        </span>
+        <h3 className="section-title">{title}</h3>
+        {(completed || locked) && (
+          <span className="tag">{locked ? "Locked" : "Completed"}</span>
+        )}
       </div>
 
-      <p className="mt-1 text-sm leading-relaxed text-fg-body">{subtitle}</p>
-    </div>
+      <p className="muted mt-2 text-sm">{subtitle}</p>
+
+      {status && <p className="faint mt-3 text-sm">{status}</p>}
+    </button>
   );
 }
