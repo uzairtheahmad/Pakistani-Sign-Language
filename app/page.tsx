@@ -47,10 +47,12 @@ const features = [
 ];
 
 export default function LandingPage() {
+  // Not .page: its 3rem top padding would push the header down and stop the
+  // bottom border short of the viewport edges. Sections pad themselves.
   return (
-    <div className="page">
+    <div className="min-h-screen bg-[var(--background)]">
       <header className="border-b border-[var(--border)]">
-        <div className="shell flex items-center justify-between py-4">
+        <div className="shell flex items-center justify-between px-6 py-4">
           <div>
             <span className="block font-[family-name:var(--font-heading)] text-lg font-bold tracking-tight">
               PSL
@@ -71,8 +73,8 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <main className="shell pb-20">
-        <section className="py-20 text-center">
+      <main className="shell px-6 pb-20">
+        <section className="py-16 text-center">
           <h1 className="page-title text-4xl sm:text-5xl">
             Learn Pakistan Sign Language
           </h1>
@@ -133,7 +135,7 @@ export default function LandingPage() {
       </main>
 
       <footer className="border-t border-[var(--border)]">
-        <div className="shell flex flex-col items-center justify-between gap-2 py-6 text-sm sm:flex-row">
+        <div className="shell flex flex-col items-center justify-between gap-2 px-6 py-6 text-sm sm:flex-row">
           <span className="faint">
             Built and donated as a volunteer project for the Special Education
             Complex Hayatabad.
