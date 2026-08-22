@@ -98,7 +98,7 @@ const tutorialVideos: Record<
     { title: "Woodpecker", videoPath: "/videos/birds/Woodpecker.mp4" },
     { title: "Sparrow", videoPath: "/videos/birds/Sparrow.mp4" },
     { title: "Vulture", videoPath: "/videos/birds/Vulture.mp4" },
-    { title: "Parrot", videoPath: "/videos/birds/Parrot .mp4" },
+    { title: "Parrot", videoPath: "/videos/birds/Parrot.mp4" },
     { title: "Peacock", videoPath: "/videos/birds/Peacock.mp4" },
     { title: "Seagull", videoPath: "/videos/birds/Seagull.mp4" },
   ],
