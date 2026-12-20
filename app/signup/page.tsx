@@ -1,21 +1,20 @@
-import SignLangBrand from "@/components/brand/SignLangBrand";
-import AuthSlideshow from "@/components/auth/AuthSlideshow";
+import type { Metadata } from "next";
+import AuthShell from "@/components/auth/AuthShell";
 import SignupForm from "@/components/auth/SignupForm";
+
+export const metadata: Metadata = {
+  title: "Sign up free – learn sign language online",
+  description: "Create a free account to learn Pakistan Sign Language online: the sign language alphabet in Urdu and English, basic sign language words, video tutorials and games.",
+  alternates: { canonical: "/signup" },
+};
 
 export default function SignupPage() {
   return (
-    <div className="grid min-h-screen w-full grid-cols-1 lg:grid-cols-2">
-      <div className="hidden h-screen lg:block">
-        <AuthSlideshow />
-      </div>
-
-      <div className="flex items-center justify-center px-8 py-16">
-        <div className="flex w-full max-w-sm flex-col items-center">
-          <SignLangBrand />
-
-          <SignupForm />
-        </div>
-      </div>
-    </div>
+    <AuthShell
+      title="Create your account"
+      subtitle="Free for every student and teacher."
+    >
+      <SignupForm />
+    </AuthShell>
   );
 }

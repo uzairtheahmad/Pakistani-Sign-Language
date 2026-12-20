@@ -1,21 +1,21 @@
-import SignLangBrand from "@/components/brand/SignLangBrand";
-import AuthSlideshow from "@/components/auth/AuthSlideshow";
+import type { Metadata } from "next";
+import AuthShell from "@/components/auth/AuthShell";
 import LoginForm from "@/components/auth/LoginForm";
+
+export const metadata: Metadata = {
+  title: "Log in",
+  description: "Log in to keep learning Pakistan Sign Language: lessons, camera tests and sign language games.",
+  alternates: { canonical: "/login" },
+  robots: { index: false, follow: true },
+};
 
 export default function LoginPage() {
   return (
-    <div className="grid min-h-screen w-full grid-cols-1 lg:grid-cols-2">
-      <div className="hidden h-screen lg:block">
-        <AuthSlideshow />
-      </div>
-
-      <div className="flex items-center justify-center px-8 py-16">
-        <div className="flex w-full max-w-sm flex-col items-center">
-          <SignLangBrand />
-
-          <LoginForm />
-        </div>
-      </div>
-    </div>
+    <AuthShell
+      title="Welcome back"
+      subtitle="Log in to pick up where you left off."
+    >
+      <LoginForm />
+    </AuthShell>
   );
 }

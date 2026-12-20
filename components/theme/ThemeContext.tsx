@@ -144,6 +144,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return (
     <ThemeContext.Provider value={value}>
       <div
+        className="theme-root"
         style={
           { minHeight: "100vh", "--accent": accent } as React.CSSProperties
         }

@@ -51,8 +51,8 @@ export default function SignupForm() {
   }
 
   return (
-    <div className="mt-10 w-full">
-      <div className="mb-4">
+    <div className="mt-5 w-full">
+      <div className="mb-3">
         <label className="field-label" htmlFor="signup-name">
           Full name
         </label>
@@ -66,7 +66,7 @@ export default function SignupForm() {
         />
       </div>
 
-      <div className="mb-4">
+      <div className="mb-3">
         <label className="field-label" htmlFor="signup-email">
           Email
         </label>
@@ -80,7 +80,8 @@ export default function SignupForm() {
         />
       </div>
 
-      <div className="mb-4">
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div>
         <label className="field-label" htmlFor="signup-password">
           Password
         </label>
@@ -97,7 +98,7 @@ export default function SignupForm() {
             type="button"
             suppressHydrationWarning
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-medium"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold"
             style={{ color: "var(--accent)" }}
           >
             {showPassword ? "Hide" : "Show"}
@@ -105,7 +106,7 @@ export default function SignupForm() {
         </div>
       </div>
 
-      <div className="mb-6">
+      <div>
         <label className="field-label" htmlFor="signup-confirm">
           Confirm password
         </label>
@@ -122,12 +123,13 @@ export default function SignupForm() {
             type="button"
             suppressHydrationWarning
             onClick={() => setShowConfirm((prev) => !prev)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-medium"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold"
             style={{ color: "var(--accent)" }}
           >
             {showConfirm ? "Hide" : "Show"}
           </button>
         </div>
+      </div>
       </div>
 
       <button
@@ -141,16 +143,16 @@ export default function SignupForm() {
       </button>
 
       <p
-        className="muted mt-4 rounded-[var(--radius-input)] border p-3 text-xs leading-5"
-        style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}
+        className="muted mt-3 rounded-[var(--radius-input)] px-3 py-2 text-xs leading-5"
+        style={{ background: "var(--surface)" }}
       >
-        After signing up we send you a verification email. It often lands in the{" "}
-        <strong style={{ color: "var(--text)" }}>spam or junk folder</strong>, so
-        if you do not see it in your inbox within a few minutes, check there and
+        We&apos;ll send a verification email. If it isn&apos;t in your inbox
+        within a few minutes, check your{" "}
+        <strong style={{ color: "var(--text)" }}>spam or junk folder</strong> and
         mark it as “not spam”.
       </p>
 
-      <p className="faint mt-4 text-center text-xs leading-5">
+      <p className="faint mt-3 text-center text-xs leading-5">
         By creating an account you agree to how your data is handled, described
         in the{" "}
         <Link href="/privacy-notice" className="underline">
@@ -159,9 +161,9 @@ export default function SignupForm() {
         .
       </p>
 
-      <p className="muted mt-4 text-center text-sm">
+      <p className="muted mt-3 text-center text-sm font-semibold">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium" style={{ color: "var(--accent)" }}>
+        <Link href="/login" className="font-bold" style={{ color: "var(--accent)" }}>
           Log in
         </Link>
       </p>

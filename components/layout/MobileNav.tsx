@@ -10,7 +10,7 @@ export default function MobileNav() {
   return (
     <nav
       aria-label="Sections"
-      className="flex gap-2 overflow-x-auto border-b border-[var(--border)] bg-[var(--background)] px-4 py-3 lg:hidden"
+      className="flex gap-2 overflow-x-auto border-b-2 border-[var(--border)] bg-[var(--background)] px-4 py-3 lg:hidden"
     >
       {allNav.map((item) => {
         const active = isActive(pathname, item.href);
@@ -21,9 +21,10 @@ export default function MobileNav() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className="flex shrink-0 items-center gap-2 rounded-[999px] border px-3 py-1.5 text-xs font-medium transition"
+            className="flex shrink-0 items-center gap-2 rounded-full border-2 px-3.5 py-2 text-sm font-extrabold transition"
             style={{
               borderColor: active ? "var(--accent)" : "var(--border)",
+              background: active ? "var(--accent-soft)" : "var(--background)",
               color: active ? "var(--accent)" : "var(--muted)",
             }}
           >

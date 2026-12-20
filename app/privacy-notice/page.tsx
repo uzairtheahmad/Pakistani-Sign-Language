@@ -2,7 +2,9 @@ import Link from "next/link";
 import PrivacyNotice from "@/components/common/PrivacyNotice";
 
 export const metadata = {
-  title: "Privacy notice | Pakistan Sign Lang",
+  title: "Privacy notice",
+  description: "What the PSL sign language app stores, and what it never uploads: no video, no images and no hand positions leave your device.",
+  alternates: { canonical: "/privacy-notice" },
 };
 
 /**

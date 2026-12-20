@@ -10,6 +10,13 @@ export type ColorTheme = {
 
 export const colorThemes: ColorTheme[] = [
   {
+    id: "skyBlue",
+    name: "Sky Blue",
+    description: "The default. Bright and friendly, the Sky Path brand colour.",
+    accent: "#3D6FE0",
+    accentDark: "#7FA3FF",
+  },
+  {
     id: "orange",
     name: "Warm Orange",
     description: "Warm and energetic, easy to spot against the plain surface.",
@@ -19,14 +26,14 @@ export const colorThemes: ColorTheme[] = [
   {
     id: "calmBlue",
     name: "Calm Blue",
-    description: "Cool and steady, the least attention-grabbing of the four.",
+    description: "Cool and steady, the least attention-grabbing of the five.",
     accent: "#1D4ED8",
     accentDark: "#60A5FA",
   },
   {
     id: "softGreen",
     name: "Soft Green",
-    description: "The default. Reads as progress without shouting.",
+    description: "Reads as progress without shouting.",
     accent: "#0A8F4C",
     accentDark: "#34D399",
   },
@@ -39,7 +46,7 @@ export const colorThemes: ColorTheme[] = [
   },
 ];
 
-export const DEFAULT_THEME_ID = "softGreen";
+export const DEFAULT_THEME_ID = "skyBlue";
 
 export function getColorTheme(id: string | undefined): ColorTheme {
   return (

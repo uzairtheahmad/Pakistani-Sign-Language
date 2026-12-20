@@ -7,6 +7,7 @@ import { signOut } from "firebase/auth";
 import { doc, onSnapshot } from "firebase/firestore";
 import { FaSignOutAlt, FaUser } from "react-icons/fa";
 import { auth, db } from "@/lib/firebase";
+import SkyMark from "@/components/brand/SkyMark";
 import AppearanceToggle from "@/components/theme/AppearanceToggle";
 import { useCurrentUser } from "@/components/common/useCurrentUser";
 import { useModal } from "@/components/common/ModalProvider";
@@ -50,20 +51,20 @@ export default function TopBar() {
   }
 
   return (
-    <header className="flex items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--background)] px-6 py-4 lg:px-8">
-      <Link href="/learning" className="flex items-baseline gap-2 lg:hidden">
-        <span className="text-base font-bold tracking-[-0.02em]">PSL</span>
-      </Link>
+    <header className="flex items-center justify-between gap-4 border-b-2 border-[var(--border)] bg-[var(--background)] px-6 py-3.5 lg:px-8">
+      <div className="lg:hidden">
+        <SkyMark href="/learning" showTagline={false} />
+      </div>
 
       <div className="ml-auto flex items-center gap-3">
-        <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface)] text-xs">
+        <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[var(--accent)] font-[family-name:var(--font-heading)] text-base font-bold text-white shadow-[0_3px_0_var(--accent-deep)]">
           {photo ? (
             <img src={photo} alt="" className="h-full w-full object-cover" />
           ) : (
             displayName.slice(0, 1).toUpperCase()
           )}
         </div>
-        <span className="hidden max-w-[14rem] truncate text-sm font-medium sm:inline">
+        <span className="hidden max-w-[14rem] truncate font-bold sm:inline">
           {displayName}
         </span>
       </div>
