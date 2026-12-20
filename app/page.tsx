@@ -17,6 +17,7 @@ import {
   PublicHeader,
   SCHOOL_URL,
 } from "@/components/home/PublicChrome";
+import FaqList from "@/components/home/FaqList";
 import { games } from "@/data/games";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -468,26 +469,7 @@ export default function LandingPage() {
             <h2 className="reveal text-center text-[2.6rem] font-bold">
               Sign language questions, answered
             </h2>
-            <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-4">
-              {faqs.map(({ q, a }, index) => (
-                <details
-                  key={q}
-                  style={{ ["--i" as string]: index % 3 }}
-                  className="reveal group rounded-[24px] border-2 border-[var(--border)] bg-[var(--background)] px-6 py-5 shadow-[0_4px_0_var(--border)] open:bg-[var(--surface)]"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-[family-name:var(--font-heading)] text-xl font-semibold [&::-webkit-details-marker]:hidden">
-                    <h3>{q}</h3>
-                    <span
-                      aria-hidden="true"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-xl text-[var(--accent)] transition group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="muted mt-3 text-lg leading-relaxed">{a}</p>
-                </details>
-              ))}
-            </div>
+            <FaqList faqs={faqs} />
           </section>
 
           <section className="reveal mt-24 flex flex-wrap items-center justify-between gap-7 rounded-[44px] bg-[var(--sun)] px-10 py-14 shadow-[0_8px_0_var(--sun-deep)]">

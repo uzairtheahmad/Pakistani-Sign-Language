@@ -611,9 +611,67 @@
   transform: scaleX(1);
 }
 
-/* FAQ answers ease open. */
-details > p {
-  animation: sky-rise 0.35s ease-out;
+/* FAQ accordion: the panel slides down (grid row 0fr -> 1fr) and the
+   answer fades and drops in; closing runs the same path in reverse. */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-item[data-open="true"] .faq-panel {
+  grid-template-rows: 1fr;
+}
+.faq-answer {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-item[data-open="true"] .faq-answer {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.08s;
+}
+.faq-trigger:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Plus that turns into a minus: two bars, drawn with CSS so they sit
+   exactly in the middle of the circle. */
+.faq-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.faq-bar {
+  grid-area: 1 / 1;
+  width: 1.15rem;
+  height: 3px;
+  border-radius: 9999px;
+  background: currentColor;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+.faq-bar-v {
+  transform: rotate(90deg);
+}
+.faq-trigger:hover .faq-icon {
+  transform: scale(1.08);
+}
+.faq-item[data-open="true"] .faq-icon {
+  background: var(--accent);
+  color: #fff;
+  transform: rotate(180deg);
+}
+.faq-item[data-open="true"] .faq-bar-v {
+  transform: rotate(0deg);
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -628,15 +686,18 @@ details > p {
   .sky-flicker,
   .sky-enter,
   .reveal,
-  .lift:hover .nudge,
-  details > p { animation: none; }
+  .lift:hover .nudge { animation: none; }
 
   .card-interactive,
   .btn,
   .lift,
   .nav-link,
   .nav-link::after,
-  .soft-link::after { transition: none; }
+  .soft-link::after,
+  .faq-panel,
+  .faq-answer,
+  .faq-icon,
+  .faq-bar { transition: none; }
 
   .lift:hover,
   .nav-link:hover { transform: none; }
