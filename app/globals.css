@@ -518,6 +518,13 @@
 
 /* ---- Motion: scroll reveals, hover life, nav links ---------------------- */
 
+/* In-page links (How it works, Features, FAQ) glide to their section.
+   data-scroll-behavior on <html> lets Next turn this off for page changes,
+   so moving to a new page still starts at the top instantly. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 @keyframes sky-reveal {
   from { opacity: 0; transform: translateY(36px) scale(0.97); }
   to { opacity: 1; transform: none; }
