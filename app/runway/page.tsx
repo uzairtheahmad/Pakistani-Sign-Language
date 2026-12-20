@@ -130,7 +130,7 @@ function SignCard({ lane, z, name }: { lane: Lane; z: number; name: string }) {
 
       <mesh position={[0, 0.35, 0.09]}>
         <planeGeometry args={[0.85, 0.85]} />
-        <meshStandardMaterial color="#ffd166" />
+        <meshStandardMaterial color="#ffd43b" />
       </mesh>
     </group>
   );

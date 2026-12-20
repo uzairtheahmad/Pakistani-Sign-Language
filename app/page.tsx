@@ -495,7 +495,7 @@ export default function LandingPage() {
               <h2 className="text-[2.6rem] font-bold text-[var(--ink)]">
                 Your first sign takes a minute.
               </h2>
-              <p className="mt-2.5 text-lg text-[#3A3A1F]">
+              <p className="mt-2.5 text-lg text-[var(--ink)]/80">
                 Free for every student and teacher.
               </p>
             </div>

@@ -536,7 +536,9 @@
   .reveal {
     animation: sky-reveal linear both;
     animation-timeline: view();
-    animation-range: entry calc(var(--i, 0) * 6%) cover calc(22% + var(--i, 0) * 4%);
+    /* Finishes once 60–90% of the element is on screen, so even the last
+       section before the footer always reaches full opacity. */
+    animation-range: entry calc(var(--i, 0) * 8%) entry calc(60% + var(--i, 0) * 10%);
   }
 }
 

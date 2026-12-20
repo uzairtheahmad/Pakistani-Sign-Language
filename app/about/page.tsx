@@ -104,17 +104,14 @@ export default function AboutPage() {
               </p>
             </div>
             <div
-              className="reveal lift rounded-[32px] p-7"
-              style={{
-                background: "color-mix(in srgb, var(--sun) 22%, var(--background))",
-                ["--i" as string]: 2,
-              }}
+              className="reveal lift rounded-[32px] bg-[var(--sun)] p-7 text-[var(--ink)]"
+              style={{ ["--i" as string]: 2 }}
             >
-              <span className="nudge flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sun)] text-[var(--ink)] shadow-[0_4px_0_var(--sun-deep)]">
+              <span className="nudge flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[var(--ink)] shadow-[0_4px_0_var(--sun-deep)]">
                 <FaHandsHelping aria-hidden="true" />
               </span>
               <h2 className="mt-5 text-2xl">A volunteer project</h2>
-              <p className="muted mt-2 leading-relaxed">
+              <p className="mt-2 leading-relaxed text-[var(--ink)]/80">
                 The project was built and donated as a volunteer project for the
                 institute, and is free for every student and teacher.
               </p>

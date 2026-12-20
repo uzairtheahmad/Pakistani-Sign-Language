@@ -78,19 +78,15 @@ export default function Sidebar() {
 
       <Link
         href="/evaluation"
-        className="lift mt-auto block rounded-[22px] border-2 p-4"
-        style={{
-          background: "color-mix(in srgb, var(--sun) 22%, var(--background))",
-          borderColor: "color-mix(in srgb, var(--sun) 60%, var(--background))",
-        }}
+        className="lift mt-auto block rounded-[22px] bg-[var(--sun)] p-4 text-[var(--ink)] shadow-[0_5px_0_var(--sun-deep)]"
       >
-        <span className="nudge flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sun)] text-[var(--ink)] shadow-[0_3px_0_var(--sun-deep)]">
+        <span className="nudge flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[var(--ink)] shadow-[0_3px_0_var(--sun-deep)]">
           <FaCamera aria-hidden="true" />
         </span>
         <span className="mt-3 block font-[family-name:var(--font-heading)] text-lg font-semibold">
           Test yourself
         </span>
-        <span className="muted block text-sm font-semibold">
+        <span className="block text-sm font-semibold text-[var(--ink)]/75">
           Sign to the camera and see how you do.
         </span>
       </Link>
