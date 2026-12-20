@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import AuthGuard from "@/components/common/AuthGuard";
 import Sidebar from "@/components/layout/Sidebar";
 import TopBar from "@/components/layout/TopBar";
 import MobileNav from "@/components/layout/MobileNav";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default function AppLayout({
   children,
@@ -10,7 +15,7 @@ export default function AppLayout({
 }) {
   return (
     <AuthGuard>
-      <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[240px_1fr]">
+      <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[260px_1fr]">
         {/* Sticky on the grid column, not the <aside>: that is what pins it to
             the viewport and lets it scroll internally when it outgrows it. */}
         <div className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto">

@@ -19,11 +19,11 @@ const ICONS = {
 
 export default function TeamCard({ member }: { member: TeamMember }) {
   return (
-    <article className="card flex h-full flex-col items-center text-center">
+    <article className="card lift flex h-full flex-col items-center text-center">
       <img
         src={member.image}
         alt=""
-        className="h-24 w-24 rounded-full border border-[var(--border)] object-cover"
+        className="nudge h-24 w-24 rounded-full border-2 border-[var(--border)] object-cover"
       />
 
       <h3 className="mt-4 text-lg">{member.name}</h3>

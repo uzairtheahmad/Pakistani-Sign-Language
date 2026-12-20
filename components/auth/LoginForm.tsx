@@ -40,7 +40,7 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="mt-10 w-full">
+    <div className="mt-6 w-full">
       <div className="mb-4">
         <label className="field-label" htmlFor="login-email">
           Email
@@ -72,7 +72,7 @@ export default function LoginForm() {
             type="button"
             suppressHydrationWarning
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-medium"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold"
             style={{ color: "var(--accent)" }}
           >
             {showPassword ? "Hide" : "Show"}
@@ -90,9 +90,9 @@ export default function LoginForm() {
         {busy ? "Signing in…" : "Log in"}
       </button>
 
-      <p className="muted mt-6 text-center text-sm">
+      <p className="muted mt-6 text-center text-sm font-semibold">
         Do not have an account?{" "}
-        <Link href="/signup" className="font-medium" style={{ color: "var(--accent)" }}>
+        <Link href="/signup" className="font-bold" style={{ color: "var(--accent)" }}>
           Sign up
         </Link>
       </p>

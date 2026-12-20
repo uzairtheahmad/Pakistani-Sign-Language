@@ -5,7 +5,6 @@ import {
   FaChartLine,
   FaClipboardCheck,
   FaGamepad,
-  FaInfoCircle,
   FaPalette,
   FaShieldAlt,
   FaUser,
@@ -28,7 +27,6 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const secondaryNav: NavItem[] = [
-  { title: "About", href: "/about", icon: FaInfoCircle },
   { title: "Profile", href: "/profile", icon: FaUser },
   { title: "Appearance", href: "/color-theory", icon: FaPalette },
   { title: "Privacy notice", href: "/privacy", icon: FaShieldAlt },
