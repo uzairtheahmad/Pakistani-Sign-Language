@@ -29,7 +29,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Saad Kabeer",
-    role: "Project Developer",
+    role: "Model Training & Machine Learning",
     image: "/images/team/member1.png",
     links: [
       { kind: "github", label: "GitHub", href: "https://github.com/saadkabeer" },
@@ -43,7 +43,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Sanaullah",
-    role: "Project Developer",
+    role: "Website Development",
     image: "/images/team/member2.png",
     links: [
       { kind: "website", label: "Website", href: "https://sanaullah04.github.io/" },
