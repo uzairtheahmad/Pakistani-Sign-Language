@@ -32,6 +32,11 @@ export const teamMembers: TeamMember[] = [
     role: "Model Training & Machine Learning",
     image: "/images/team/member1.png",
     links: [
+      {
+        kind: "website",
+        label: "Website",
+        href: "https://syedsaadkabeer.vercel.app/",
+      },
       { kind: "github", label: "GitHub", href: "https://github.com/saadkabeer" },
       {
         kind: "linkedin",
